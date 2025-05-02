@@ -1,0 +1,24 @@
+version: "3.4"
+
+services:
+  jh_venue_booking_backend:
+    image: 441336081314.dkr.ecr.ap-south-1.amazonaws.com/jh_venue_booking_backend:prod
+    container_name: jh_venue_booking_backend
+    working_dir: /app
+    ports:
+      - "4004:3000"
+      - "6375:6379"
+    restart: unless-stopped
+    volumes:
+      - venue_booking_backend_data:/app/public
+      - venue_booking_webhook_logs:/app/logs
+    networks:
+      - jhnetwork
+
+volumes:
+  venue_booking_backend_data: {}
+  venue_booking_webhook_logs: {}
+
+networks:
+  jhnetwork:
+    driver: bridge
