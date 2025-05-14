@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice</title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f8f9fb;
+      }
+
+      .parent {
+        padding: 30px 0;
+        position: relative;
+  background-color: #fafafa;
+  border: 0.5px solid #D7DAE0;
+  border-radius: 12px;
+  overflow: hidden;
+      }
+      .parent::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("https://jharkhand-staging.s3.ap-south-1.amazonaws.com/BookingManagment/users/temp_user/discount_applications/application-1761572847014-850187222-invoice-logo-1.png"),
+        url("https://jharkhand-staging.s3.ap-south-1.amazonaws.com/BookingManagment/users/temp_user/discount_applications/application-1761572847014-734550732-invoice-logo-2.png"),
+        url("https://jharkhand-staging.s3.ap-south-1.amazonaws.com/BookingManagment/users/temp_user/discount_applications/application-1761572847051-362365749-invoice-logo-3.png");
+        background-repeat: no-repeat;
+        background-size: 10rem; /* fixed size for all */
+  background-position:
+    center top,
+    center center,
+    center bottom;
+
+  opacity: 3%; /* 2% opacity */
+  z-index: 0;
+  pointer-events: none;
+      }
+      
+      .invoice-logos {
+        display: grid;
+        place-content: center;
+        grid-template-columns: repeat(3, 1fr); /* exactly 3 columns */
+        gap: 40px; /* space between each logo */
+        justify-items: center;
+        align-items: center;
+        padding: 20px;
+        max-width: 60%;
+        margin: 0 auto; /* ✅ centers the whole grid horizontally */
+      }
+      .invoice-logos img {
+        width: 100%;
+        aspect-ratio: 1 / 1; /* equal height & width */
+        object-fit: contain; /* keep logo proportion */
+      }
+
+      .horizontal-line td{
+        border-bottom: 1px solid #0000001A; /* The line color */
+        height: 1px;
+        padding: 0;
+      }
+
+      .invoice-container {
+        width: 700px;
+        margin: 30px auto;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        padding: 20px 40px;
+      }
+      .header {
+        text-align: center;
+        /* border-bottom: 2px solid #eee; */
+        padding-bottom: 10px;
+      }
+      .header h2 {
+        margin: 10px 0;
+        color: #23408e;
+      }
+      .header p {
+        margin: 3px 0;
+        /* line-height: 14px; */
+        font-weight: 400;
+        font-size: 13px;
+        color: #5e6470;
+      }
+      .gst {
+        margin-top: 5px;
+        font-size: 12px;
+        color: #777;
+      }
+      .amount-box {
+        margin-top: 20px;
+        float: right;
+        text-align: right;
+        font-size: 22px;
+        font-weight: bold;
+        color: #3b82f6;
+      }
+      .details {
+        /* margin-top: 30px; */
+        /* border: 1px solid #e6e6e6; */
+        /* border-radius: 6px; */
+        padding: 15px;
+        /* background: #fafafa; */
+      }
+      .details table {
+        width: 100%;
+        font-size: 14px;
+      }
+      .details td {
+        padding: 6px 0;
+        vertical-align: top;
+      }
+      .details strong {
+        color: #333;
+      }
+      .items {
+        margin-top: 25px;
+      }
+      .items table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .items th,
+      .items td {
+        /* border: 1px solid #ddd; */
+        padding: 10px;
+        text-align: left;
+      }
+      .items th {
+        /* background: #f0f0f0; */
+      }
+      .summary {
+        margin-top: 20px;
+        float: right;
+        width: 250px;
+        font-size: 14px;
+      }
+      .summary table {
+        width: 100%;
+      }
+      .summary td {
+        padding: 5px 0;
+      }
+      .summary strong {
+        font-size: 16px;
+      }
+      .notes {
+        clear: both;
+        margin-top: 40px;
+        font-size: 13px;
+        color: #666;
+      }
+      .notes ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .bg-images {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .bg-images img {
+        width: 20%;
+        height: 20%;
+        aspect-ratio: 1/1;
+        opacity: 3%;
+        object-fit: contain;
+      }
+      .strong-border td{
+        border-bottom: 1px solid #00000080;
+        padding: 0 0 6px 0;
+        height: 1px;
+      }
+      .invoice-price{
+        color: #001061;
+        font-weight: 700;
+        font-size: 30px;
+        /* line-height: 28px; */
+      }
+      .head-light {
+        color: #5E6470;
+        font-size: 13px;
+        /* line-height: 14px; */
+        font-weight: 400;
+      }
+      .head-bold {
+        color: #5E6470;
+        font-size: 15px;
+        font-weight: 700;
+      }  
+      #logo-3{
+        height: 122px;
+        width: 122px;
+        object-fit: contain;
+      }
+    </style>
+  </head>
+<body>
+  <div class="invoice-container">
+    <div class="header">
+      <div class="invoice-logos">
+        <img
+          src="https://jharkhand-staging.s3.ap-south-1.amazonaws.com/BookingManagment/users/temp_user/discount_applications/application-1761572847014-850187222-invoice-logo-1.png"
+          alt="logo-1"
+        />
+        <img
+          src="https://jharkhand-staging.s3.ap-south-1.amazonaws.com/BookingManagment/users/temp_user/discount_applications/application-1761572847014-734550732-invoice-logo-2.png"
+          alt="logo-2"
+        />
+        <img id="logo-3"
+          src="https://jharkhand-staging.s3.ap-south-1.amazonaws.com/BookingManagment/users/temp_user/discount_applications/application-1761572847051-362365749-invoice-logo-3.png"
+          alt="logo-3"
+        />
+      </div>
+      <h2>Department Of Sports, Jharkhand Government</h2>
+      <div>
+         <span class="head-light">https://www.jharkhandsports.in/</span><br>
+            <span class="head-light">info@jharkhandsports.in</span><br>
+            <span class="head-light">+91 0651 2400740</span>
+      </div>
+      <p style="margin-top: 0.8rem;" class="head-light">
+          Gate No. 28, Birsa Munda Football Stadium, <br/>
+           Sports Authority of Jharkhand, Ranchi
+        </p>
+        <p class="gst">GSTIN: 20AACAS47531ZJ</p>
+    </div>
+
+    <div class="parent">
+      <div class="details">
+        <table>
+          <tr>
+            <td>
+              <span class="head-light">Billed to:</span><br />
+              <span><%= invoice.username %></span><br />
+              <span><%= invoice.email %></span><br />
+              <span><%= invoice.phone %></span>
+            </td>
+            <td style="text-align: right;">
+              <span class="head-light">Invoice of (₹)</span><br/>
+              <span class="invoice-price">₹<%= invoice.total_amount %></span>
+            </td>
+          </tr>
+          <tr class="horizontal-line">
+              <td colspan="2"></td>
+          </tr>
+          <tr>
+              <td>
+                  <span class="head-bold">Invoice number</span><br/>
+                  <span><%= invoice.invoice_id %></span>
+              </td>
+              <td style="text-align: right;">
+                  <span class="head-bold">Booking ID</span><br/>
+                  <span><%= invoice.booking_id %></span>
+              </td>
+          </tr>
+          <tr class="horizontal-line">
+              <td colspan="2"></td>
+          </tr>
+           <tr>
+              <td>
+                  <span class="head-bold">venue</span><br>
+                  <span><%= invoice.venue %></span>
+              </td>
+              <td style="text-align: right;">
+                  <span class="head-bold">Invoice Date</span><br>
+                  <span><%= invoice.invoice_date %></span>
+              </td>
+           </tr>
+        </table>
+      </div>
+
+      <div class="items">
+        <table>
+          <thead>
+              <tr class="strong-border">
+                  <td colspan="4"></td>
+              </tr>
+            <tr>
+              <th>Description</th>
+              <th>Duration</th>
+              <th>Time</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tr class="strong-border">
+                  <td colspan="4"></td>
+              </tr>
+          <tbody>
+            <% invoice.items.forEach(function(item) { %>
+              <tr>
+                <td><%= item.description %></td>
+                <td><%= item.duration %></td>
+                <td><%= item.time %></td>
+                <td>₹<%= item.amount %></td>
+              </tr>
+            <% }) %>
+            <tr style="padding: 6px 0 0 0" class="strong-border">
+              <td colspan="4"></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="summary">
+        <table>
+          <tr>
+            <td>Subtotal:</td>
+            <td>₹<%= invoice.subtotal %></td>
+          </tr>
+        <tr>
+          <td>Applied Discount (<%= invoice.applied_discount ?? 0 %>%):</td>
+          <td>
+            <%= invoice.discount_amount && invoice.discount_amount !== 0 
+              ? `- ₹${Math.abs(invoice.discount_amount)}` 
+              : '₹ 0' %>
+          </td>
+        </tr>
+          <tr>
+            <td>GST (18%):</td>
+            <td>₹<%= invoice.gst %></td>
+          </tr>
+          <tr class="strong-border">
+              <td colspan="2"></td>
+          </tr>
+          <tr>
+            <td><strong>Total:</strong></td>
+            <td><strong>₹<%= invoice.total_amount %></strong></td>
+          </tr>
+        </table>
+      </div>
+
+  </div>
+  <div class="notes">
+      <div>Notes:</div>
+    <ul>
+      <li>Please retain this invoice for your records.</li>
+      <li>
+        Bookings are non-refundable unless canceled by the venue
+        authority.
+      </li>
+      <li>
+        This invoice is system-generated and does not require a signature.
+      </li>
+    </ul>
+  </div>
+    </div>
+  </div>
+</body>
+
+
+
+</html>
