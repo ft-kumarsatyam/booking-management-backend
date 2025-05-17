@@ -1,0 +1,7 @@
+{
+  "MERCHANT_ID": "SG3352",
+  "PRIVATE_KEY_PATH": "privateKey.pem",
+  "PUBLIC_KEY_PATH": "key_46b07340ef2e458698e08c4682051f69.pem",
+  "KEY_UUID": "key_46b07340ef2e458698e08c4682051f69",
+  "PAYMENT_PAGE_CLIENT_ID": "hdfcmaster"
+}
